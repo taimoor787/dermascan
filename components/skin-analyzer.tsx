@@ -1,4 +1,4 @@
-"use client"
+"use client" 
 
 import { useCallback, useRef, useState } from "react"
 import {
@@ -158,44 +158,14 @@ export function SkinAnalyzer() {
     setError(null)
     setResult(null)
     try {
-      const formData = new FormData()
-      formData.append("image", imageFile)
+      const analysis = await analyzeSkinImage(imageFile)
 
-      let res: Response
-      try {
-        res = await fetch("/api/analyze", { method: "POST", body: formData })
-      } catch {
-        // Network-level failure (offline, DNS, CORS, aborted connection).
-        throw new Error("Network error. Please check your connection and try again.")
-      }
+if (!analysis.isFace) {
+  setError("We couldn't detect a face. Please upload a clear selfie.")
+  return
+}
 
-      // The endpoint may return a non-JSON body (e.g. an HTML 500 page or an
-      // empty response), so parse defensively instead of letting res.json() throw.
-      const raw = await res.text()
-      let data: { error?: string; analysis?: SkinAnalysis } = {}
-      if (raw) {
-        try {
-          data = JSON.parse(raw)
-        } catch {
-          throw new Error(
-            res.ok
-              ? "Received an unexpected response from the server. Please try again."
-              : `Analysis failed (${res.status}). Please try again.`,
-          )
-        }
-      }
-
-      if (!res.ok) {
-        throw new Error(data.error || `Analysis failed (${res.status}). Please try again.`)
-      }
-      if (!data.analysis) {
-        throw new Error("The analysis response was empty. Please try again.")
-      }
-      if (!data.analysis.isFace) {
-        setError("We couldn't detect skin/a face in that image. Please try a clearer, well-lit photo.")
-        return
-      }
-      setResult(data.analysis)
+setResult(analysis)
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong. Please try again.")
     } finally {
