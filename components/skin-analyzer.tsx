@@ -12,6 +12,8 @@ import {
   CheckCircle2,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { analyzeSkinImage } from "@/lib/skin-analysis"
+import type { SkinAnalysis } from "@/lib/skin-analysis"
 
 type Severity = "none" | "mild" | "moderate" | "severe"
 
@@ -29,15 +31,7 @@ type RecommendedProduct = {
   targetConcerns: string[]
 }
 
-type SkinAnalysis = {
-  isFace: boolean
-  skinType: "normal" | "dry" | "oily" | "combination" | "sensitive" | "unknown"
-  skinScore: number
-  concerns: Concern[]
-  recommendations: string[]
-  recommendedProducts: RecommendedProduct[]
-  summary: string
-}
+
 
 const severityStyles: Record<Severity, string> = {
   none: "bg-muted text-muted-foreground",
