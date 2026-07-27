@@ -105,6 +105,16 @@ Product recommendation rules:
 
 BIOCOS catalog (JSON):
 ${JSON.stringify(BIOCOS_PRODUCTS, null, 2)}`
+Additional Rules:
+
+- Return only 2 or 3 most relevant products.
+- If acne is detected, recommend only acne products.
+- If pigmentation is detected, recommend only pigmentation products.
+- If dry skin is detected, recommend only dry skin products.
+- If oily skin is detected, recommend only oily skin products.
+- If dark circles are detected, recommend only dark circle products.
+- Never recommend unrelated products.
+- Keep recommendations consistent for the same image.
 
 type ImageInput = { data: string | URL; mediaType?: string }
 
